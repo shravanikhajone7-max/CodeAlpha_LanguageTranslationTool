@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+deep-translator
+python-multipart
+pypdf
+python-docx
