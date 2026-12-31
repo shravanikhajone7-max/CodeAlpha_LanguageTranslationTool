@@ -1,6 +1,6 @@
 # 🌍 VaniSphere — Global Text, Voice & Document Translator
 
-🔗 **Live Demo:** https://vanisphere-web.onrender.com/
+🔗 **Live Demo: https://vanisphere-web.onrender.com/
 
 **CodeAlpha Internship Task 1 — Language Translation Tool**
 
@@ -36,9 +36,11 @@ English • Hindi • Marathi • Bengali • Gujarati • Tamil • Telugu • 
 
 ```text
 CodeAlpha_LanguageTranslationTool/
-├── index.html          # Main web interface & 3D Globe
-├── style.css           # Styling and responsive layout
-├── script.js           # Globe, Text/Voice/Document translation logic
-└── backend/
-    ├── main.py         # FastAPI backend for document translation
-    └── requirements.txt
+├── frontend/
+│   ├── index.html      # Main web interface & 3D Globe
+│   ├── style.css       # Styling and responsive layout
+│   └── script.js       # Globe, Text/Voice/Document translation logic
+├── backend/
+│   └── main.py         # FastAPI backend for document translation
+├── requirements.txt    # Python dependencies
+└── README.md
