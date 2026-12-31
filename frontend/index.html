@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaniSphere | Global Text, Voice & Document Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/globe.gl"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Vani<span>Sphere.</span></div>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#explore">Explore Languages</a>
+            <a href="#translator">Translator</a>
+            <a href="#about">About</a>
+        </nav>
+        <a href="#translator" class="nav-btn">Start Translating</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="welcome-text">✦ YOUR WORLD. YOUR LANGUAGE.</span>
+            <h1>
+                Explore The World.
+                <span>Speak Every Language.</span>
+            </h1>
+            <p>
+                Discover languages from every corner of the world.
+                Select a country, explore its languages and communicate
+                without boundaries with VaniSphere.
+            </p>
+            <div class="hero-buttons">
+                <a href="#explore" class="primary-btn">Explore The Globe →</a>
+                <a href="#translator" class="secondary-btn">Start Translating</a>
+            </div>
+            <div class="hero-info">
+                <div>
+                    <h3>195+</h3>
+                    <p>Countries</p>
+                </div>
+                <div>
+                    <h3>100+</h3>
+                    <p>Languages</p>
+                </div>
+                <div>
+                    <h3>1</h3>
+                    <p>Connected World</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Earth -->
+        <div class="earth-container">
+            <div id="globe"></div>
+            <div class="earth-label">
+                <span class="live-dot"></span>
+                EXPLORE OUR WORLD
+            </div>
+            <p class="earth-instruction">
+                Click on a country to explore its languages
+            </p>
+        </div>
+    </section>
+
+    <!-- Explore Languages Section -->
+    <section class="explore-section" id="explore">
+        <div class="section-heading">
+            <span>DISCOVER THE WORLD</span>
+            <h2>Choose Your Destination</h2>
+            <p>
+                Select a country on the globe to discover
+                its languages and regional communication.
+            </p>
+        </div>
+
+        <div class="country-details">
+            <div class="country-icon">🌍</div>
+            <h3 id="selectedCountry">Explore a Country</h3>
+            <p id="countryDescription">
+                Click on any country on the Earth to see
+                its available languages.
+            </p>
+            <div id="languageList" class="language-list">
+                Your selected languages will appear here.
+            </div>
+        </div>
+    </section>
+
+    <!-- Translator Section -->
+    <section class="translator-section" id="translator">
+        <div class="section-heading">
+            <span>COMMUNICATE WITHOUT LIMITS</span>
+            <h2>Language Translator</h2>
+            <p>Translate text, speak naturally or translate documents.</p>
+        </div>
+
+        <!-- Translation Modes -->
+        <div class="mode-selection">
+            <button class="mode-btn active" id="textModeBtn" onclick="showMode('text')">
+                ✍ Text Translator
+            </button>
+            <button class="mode-btn" id="voiceModeBtn" onclick="showMode('voice')">
+                🎤 Voice Translator
+            </button>
+            <button class="mode-btn" id="documentModeBtn" onclick="showMode('document')">
+                📄 Document Translator
+            </button>
+        </div>
+
+        <!-- Text Translator -->
+        <div class="translator-container" id="textTranslator">
+            <div class="language-bar">
+                <select id="sourceLanguage"></select>
+                <button class="swap-btn" id="swapButton">⇄</button>
+                <select id="targetLanguage"></select>
+            </div>
+
+            <div class="translation-area">
+                <div class="text-box">
+                    <h3>Enter Your Text</h3>
+                    <textarea id="inputText" placeholder="Type something you want to translate..." maxlength="5000"></textarea>
+                    <div class="text-actions">
+                        <small id="inputCount">0 / 5000</small>
+                        <button class="small-btn" id="clearButton">Clear</button>
+                    </div>
+                </div>
+
+                <div class="text-box">
+                    <h3>Translated Text</h3>
+                    <textarea id="translatedText" placeholder="Your translation will appear here..." readonly></textarea>
+                    <div class="text-actions">
+                        <button class="small-btn" id="copyButton">Copy</button>
+                        <button class="small-btn" id="speakButton">🔊 Listen</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="translate-btn" id="translateButton">Translate Now →</button>
+            <p id="translationMessage" class="status-message"></p>
+        </div>
+
+        <!-- Voice Translator -->
+        <div class="translator-container" id="voiceTranslator" hidden>
+            <h3>Speak in Your Language</h3>
+            <p>
+                Select a language and use your microphone
+                to convert your speech into another language.
+            </p>
+            <div class="language-bar">
+                <select id="voiceSourceLanguage"></select>
+                <select id="voiceTargetLanguage"></select>
+            </div>
+            <button id="startVoiceButton" class="translate-btn">🎤 Start Speaking</button>
+            <p id="voiceMessage" class="status-message"></p>
+            <textarea id="voiceResult" placeholder="Your voice translation will appear here..." readonly></textarea>
+        </div>
+
+        <!-- Document Translator -->
+        <div class="translator-container" id="documentTranslator" hidden>
+            <h3>Translate Your Documents</h3>
+            <p>Upload a PDF, DOCX or TXT document to translate its content.</p>
+            <div class="language-bar">
+                <select id="docSourceLanguage"></select>
+                <select id="docTargetLanguage"></select>
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+                <h3>📁 Upload Your Document</h3>
+                <p>Supported formats: PDF, DOCX and TXT</p>
+                <input type="file" id="documentFile" accept=".pdf,.docx,.txt">
+                <label for="documentFile" class="upload-btn">Choose File</label>
+                <p id="fileDetails"></p>
+            </div>
+
+            <button class="translate-btn" id="documentTranslateButton">
+                Translate Document →
+            </button>
+
+            <div class="document-result" id="documentResult" hidden>
+                <h3>Translated Document</h3>
+                <textarea id="documentTranslatedText" placeholder="Translated document will appear here..." readonly></textarea>
+                <button id="downloadDocumentButton" class="download-btn">
+                    Download Translation
+                </button>
+            </div>
+
+            <p id="documentMessage" class="status-message"></p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="section-heading">
+            <span>OUR FEATURES</span>
+            <h2>More Than Just Translation</h2>
+        </div>
+
+        <div class="features-container">
+            <div class="feature-card">
+                <h3>🌍 Explore Countries</h3>
+                <p>Discover languages by exploring our interactive Earth.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎤 Voice Translation</h3>
+                <p>Speak naturally and communicate across languages.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📄 Document Support</h3>
+                <p>Translate your documents into different languages.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <h2>About VaniSphere</h2>
+        <p>
+            VaniSphere is a language translation platform
+            designed to make communication easier.
+            Explore different countries, discover regional languages
+            and connect with people around the world.
+        </p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
